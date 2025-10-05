@@ -1,0 +1,81 @@
+<div class="container mt-4">
+  <h3>User Management ({{userStore.users().length}})</h3>
+  <div class="shadow-sm rounded bg-white p-4 mb-4">
+    <form [formGroup]="userForm" (ngSubmit)="save()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="name" class="form-label">Name</label>
+          <input
+            formControlName="name"
+            type="text"
+            class="form-control"
+            placeholder="Name"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="name" class="form-label">Email</label>
+          <input
+            formControlName="email"
+            type="email"
+            class="form-control"
+            placeholder="Email"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="name" class="form-label">Age</label>
+          <input
+            formControlName="age"
+            type="number"
+            class="form-control"
+            placeholder="Age"
+          />
+        </div>
+        <div class="col-md-6">
+          <label for="gender" class="form-label">Gender</label>
+          <select formControlName="gender" class="form-control">
+            <option value="">Select Gender</option>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+          </select>
+        </div>
+        <div class="col-md-12">
+          <button type="submit" class="btn btn-primary me-4">
+            {{selectedUser ? 'Update' : 'Add'}}
+          </button>
+          <button class="btn btn-secondary" (click)="clearForm()">Clear</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div>
+    <table class="table table-hover table-bordered shadow-sm rounded">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Edit / Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of userStore.users(); track $index) {
+        <tr>
+          <td>{{user.name}}</td>
+          <td>{{user.email}}</td>
+          <td>{{user.age}}</td>
+          <td>{{user.gender}}</td>
+          <td>
+            <button class="btn btn-info me-4" (click)="editUser(user)">
+              Edit
+            </button>
+            <button class="btn btn-warning" (click)="deleteUser(user)">
+              Delete
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
